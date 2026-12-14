@@ -29,9 +29,11 @@ auth_valid() {
 }
 
 # ── Phase 0: gate ─────────────────────────────────────────────────────
+if [ -z "$AUTH_FORCE" ]; then
 if auth_valid "$AUTH_FILE"; then
     echo "auth знайдено ($AUTH_FILE), запускаю проксі"
     exec node server.js
+fi
 fi
 echo "auth відсутній або неповний ($AUTH_FILE) — запускаю Chromium для входу..."
 
